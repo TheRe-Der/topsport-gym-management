@@ -14,7 +14,7 @@ class Abonnement extends Model
         "responsable_id",
         "DateDebut",
         "DateFin",
-        "Prix"
+        "Prix",
     ];
 
     protected $guarder = [

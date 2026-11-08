@@ -13,11 +13,11 @@ class Adherent extends Model
     protected $fillable = [
         'id',
         'responsable_id',
-        'Assurance'
+        'Assurance',
     ];
 
     protected $guarded = [
-        'id'
+        'id',
     ];
 
     public function personne()

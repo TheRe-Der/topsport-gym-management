@@ -27,7 +27,7 @@ class AdminTypeActivitiesController extends Controller
             'admin.adminTypeActivities',
             [
                 'pageTitle' => 'Admin | Type activities',
-                'typeActivities' => $typeActivite
+                'typeActivities' => $typeActivite,
             ]
         );
     }
@@ -35,10 +35,10 @@ class AdminTypeActivitiesController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    /* public function create() */
+    /* { */
+    /*     // */
+    /* } */
 
     /**
      * Store a newly created resource in storage.
@@ -46,7 +46,7 @@ class AdminTypeActivitiesController extends Controller
     public function store(typeActivityResquest $request)
     {
         Type_Activite::create([
-            'Libelle' => $request->libelle
+            'Libelle' => $request->libelle,
         ]);
 
         return redirect('/admin/typeActivities')->with('success', 'type activite créé avec succès.');
@@ -55,10 +55,10 @@ class AdminTypeActivitiesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
-    }
+    /* public function show(string $id) */
+    /* { */
+    /*     // */
+    /* } */
 
     /**
      * Show the form for editing the specified resource.
@@ -79,7 +79,7 @@ class AdminTypeActivitiesController extends Controller
 
 
         $typeActivitie->update([
-            'Libelle' => $request->libelle
+            'Libelle' => $request->libelle,
         ]);
 
         return redirect('admin/typeActivities')->with('success', 'type activite modifié avec succès.');

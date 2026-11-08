@@ -40,8 +40,9 @@ class AdminAdherentsController extends Controller
         ]);
     }
 
-    public function show(string $id)
-    {
-        //TODO: show all the adherents
-    }
+    /**/
+    /* public function show(string $id) */
+    /* { */
+    /*     //TODO: show all the adherents */
+    /* } */
 }

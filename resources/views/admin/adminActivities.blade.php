@@ -1,42 +1,41 @@
 <x-admin.admin-dashboard-layout :title="$pageTitle">
-
     <div
         class="w-full max-w-6xl mx-auto
-                px-6 py-6
-                max-2xl:px-5
-                max-xl:px-5
-                max-lg:px-4
-                max-md:px-3
-                max-sm:px-2">
+        px-6 py-6
+        max-2xl:px-5
+        max-xl:px-5
+        max-lg:px-4
+        max-md:px-3
+        max-sm:px-2">
         {{-- Header --}}
         <div class="mb-6 max-lg:mb-5 max-md:mb-4">
 
             <h2
                 class="text-2xl font-semibold text-[#F8FAFC]
-                       max-lg:text-xl
-                       max-md:text-lg
-                       max-sm:text-base">
+                max-lg:text-xl
+                max-md:text-lg
+                max-sm:text-base">
                 Gestion des activité
             </h2>
 
             <p class="mt-1 text-sm text-[#A1A1AA]
-                      max-md:text-xs">
+                max-md:text-xs">
                 Ajoutez et gérez les activités de votre salle de sport.
             </p>
 
         </div>
         <div
             class="w-full
-                    rounded-2xl
-                    border border-[#34383D]
-                    bg-[#212427]
-                    p-6
-                    shadow-xl
+            rounded-2xl
+            border border-[#34383D]
+            bg-[#212427]
+            p-6
+            shadow-xl
 
-                    max-xl:p-5
-                    max-lg:p-5
-                    max-md:p-4
-                    max-sm:p-3">
+            max-xl:p-5
+            max-lg:p-5
+            max-md:p-4
+            max-sm:p-3">
 
             @if (session('success'))
                 <div class="flex items-center justify-between w-full max-w-sm gap-3 px-4 py-3 text-green-400 bg-green-500/10 border border-green-500/30 rounded-lg shadow-sm max-sm:p-2 max-md:max-w-full"
@@ -55,7 +54,7 @@
                         </button>
                     </div>
                 </div>
-            @endif
+                @endif
 
             <form action="/admin/activities" method="POST">
                 @csrf
@@ -71,22 +70,22 @@
                         <input type="text" id="addLibelle" name="nom" value="{{ old('nom') }}"
                             placeholder="Ex: Karate" required
                             class="mt-2 block w-full rounded-lg border
-                       bg-[#1B1E21]
-                       px-3 py-2.5
-                       text-sm text-[#F8FAFC]
-                       placeholder-[#71717A]
-                       focus:outline-none focus:ring-2
-                       transition-all duration-200
-                       max-md:px-2.5
-                       max-md:py-2
-                       max-md:text-xs
-                       {{ $errors->has('nom') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
+                            bg-[#1B1E21]
+                            px-3 py-2.5
+                            text-sm text-[#F8FAFC]
+                            placeholder-[#71717A]
+                            focus:outline-none focus:ring-2
+                            transition-all duration-200
+                            max-md:px-2.5
+                            max-md:py-2
+                            max-md:text-xs
+                                {{ $errors->has('nom') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
 
                         @if ($errors->has('nom'))
                             <p class="mt-1.5 text-xs text-red-400 max-md:text-[11px]">
                                 {{ $errors->first('nom') }}
                             </p>
-                        @endif
+                            @endif
                     </div>
 
 
@@ -98,15 +97,15 @@
 
                         <select id="addType" name="type" required
                             class="mt-2 block w-full rounded-lg border
-                       bg-[#1B1E21]
-                       px-3 py-2.5
-                       text-sm text-[#F8FAFC]
-                       focus:outline-none focus:ring-2
-                       transition-all duration-200
-                       max-md:px-2.5
-                       max-md:py-2
-                       max-md:text-xs
-                       {{ $errors->has('type') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
+                            bg-[#1B1E21]
+                            px-3 py-2.5
+                            text-sm text-[#F8FAFC]
+                            focus:outline-none focus:ring-2
+                            transition-all duration-200
+                            max-md:px-2.5
+                            max-md:py-2
+                            max-md:text-xs
+                                {{ $errors->has('type') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
                             <option value="">-- Sélectionner un type --</option>
 
                             @foreach ($typeActivities as $type)
@@ -114,14 +113,14 @@
                                     {{ old('type') == $type->Libelle ? 'selected' : '' }}>
                                     {{ $type->Libelle }}
                                 </option>
-                            @endforeach
+                                @endforeach
                         </select>
 
                         @if ($errors->has('type'))
                             <p class="mt-1.5 text-xs text-red-400 max-md:text-[11px]">
                                 {{ $errors->first('type') }}
                             </p>
-                        @endif
+                            @endif
                     </div>
 
 
@@ -133,15 +132,15 @@
 
                         <select id="addEntraineur" name="entraineur" required
                             class="mt-2 block w-full rounded-lg border
-                       bg-[#1B1E21]
-                       px-3 py-2.5
-                       text-sm text-[#F8FAFC]
-                       focus:outline-none focus:ring-2
-                       transition-all duration-200
-                       max-md:px-2.5
-                       max-md:py-2
-                       max-md:text-xs
-                       {{ $errors->has('entraineur') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
+                            bg-[#1B1E21]
+                            px-3 py-2.5
+                            text-sm text-[#F8FAFC]
+                            focus:outline-none focus:ring-2
+                            transition-all duration-200
+                            max-md:px-2.5
+                            max-md:py-2
+                            max-md:text-xs
+                                {{ $errors->has('entraineur') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
                             <option value="">-- Sélectionner un entraîneur --</option>
 
                             @foreach ($entraineurs as $entraineur)
@@ -149,14 +148,14 @@
                                     {{ old('entraineur') == $entraineur->personne->Nom ? 'selected' : '' }}>
                                     {{ $entraineur->personne->Nom }}
                                 </option>
-                            @endforeach
+                                @endforeach
                         </select>
 
                         @if ($errors->has('entraineur'))
                             <p class="mt-1.5 text-xs text-red-400 max-md:text-[11px]">
                                 {{ $errors->first('entraineur') }}
                             </p>
-                        @endif
+                            @endif
                     </div>
 
                     {{-- Planning --}}
@@ -167,29 +166,29 @@
 
                         <select name="planning[]" id="addPlanning" multiple
                             class="mt-2 block w-full rounded-lg border
-                       bg-[#1B1E21]
-                       px-3 py-2.5
-                       text-sm text-[#F8FAFC]
-                       focus:outline-none focus:ring-2
-                       transition-all duration-200
-                       max-md:px-2.5
-                       max-md:py-2
-                       max-md:text-xs
-                       {{ $errors->has('planning') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
+                            bg-[#1B1E21]
+                            px-3 py-2.5
+                            text-sm text-[#F8FAFC]
+                            focus:outline-none focus:ring-2
+                            transition-all duration-200
+                            max-md:px-2.5
+                            max-md:py-2
+                            max-md:text-xs
+                                {{ $errors->has('planning') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
                             @foreach ($plannings as $planning)
                                 <option value="{{ $planning->id }}">
                                     {{ ucfirst($planning->jour_semain) }}
                                     — {{ \Carbon\Carbon::parse($planning->heure_debut)->format('H:i') }}
                                     à {{ \Carbon\Carbon::parse($planning->heure_fin)->format('H:i') }}
                                 </option>
-                            @endforeach
+                                @endforeach
                         </select>
 
                         @if ($errors->has('planning'))
                             <p class="mt-1.5 text-xs text-red-400 max-md:text-[11px]">
                                 {{ $errors->first('planning') }}
                             </p>
-                        @endif
+                            @endif
 
                         <p class="mt-1 text-xs text-gray-500">
                             Maintenez Ctrl pour sélectionner plusieurs plannings.
@@ -203,23 +202,23 @@
                 <div class="mt-6 flex justify-end">
                     <button type="submit"
                         class="inline-flex items-center justify-center
-                   rounded-lg
-                   bg-indigo-500
-                   px-6 py-2.5
-                   text-sm font-semibold text-white
-                   transition-all duration-200
-                   hover:bg-indigo-400
-                   hover:shadow-lg hover:shadow-indigo-500/10
-                   focus:outline-none
-                   focus:ring-2 focus:ring-indigo-500
-                   focus:ring-offset-2
-                   focus:ring-offset-[#212427]
-                   active:scale-[0.98]
-                   cursor-pointer
-                   max-md:px-5
-                   max-md:py-2.5
-                   max-md:text-xs
-                   max-sm:w-full">
+                        rounded-lg
+                        bg-indigo-500
+                        px-6 py-2.5
+                        text-sm font-semibold text-white
+                        transition-all duration-200
+                        hover:bg-indigo-400
+                        hover:shadow-lg hover:shadow-indigo-500/10
+                        focus:outline-none
+                        focus:ring-2 focus:ring-indigo-500
+                        focus:ring-offset-2
+                        focus:ring-offset-[#212427]
+                        active:scale-[0.98]
+                        cursor-pointer
+                        max-md:px-5
+                        max-md:py-2.5
+                        max-md:text-xs
+                        max-sm:w-full">
                         Ajouter l'activité
                     </button>
                 </div>
@@ -231,22 +230,22 @@
 
         <div
             class="mt-10
-                    max-lg:mt-8
-                    max-md:mt-7
-                    max-sm:mt-6">
+            max-lg:mt-8
+            max-md:mt-7
+            max-sm:mt-6">
 
             <div class="flex justify-between">
                 <div class="mb-4">
 
                     <h3
                         class="text-lg font-semibold text-[#F8FAFC]
-                                       max-md:text-base
-                                       max-sm:text-sm">
+                        max-md:text-base
+                        max-sm:text-sm">
                         Liste des activites
                     </h3>
 
                     <p class="mt-1 text-sm text-[#71717A]
-                                      max-md:text-xs">
+                        max-md:text-xs">
                         Les activites enregistrés apparaîtront ici.
                     </p>
 
@@ -285,7 +284,7 @@
                             class="inline-flex items-center justify-center  h-11 px-4   text-sm font-medium   text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-neutral-700 border border-slate-300 dark:border-neutral-600 rounded-lg   hover:bg-slate-200 dark:hover:bg-neutral-600 transition-colors duration-200 shrink-0 max-sm:w-full max-sm:h-10">
                             Cancel
                         </a>
-                    @endif
+                        @endif
 
                 </div>
 
@@ -300,37 +299,37 @@
 
                             <th
                                 class="px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Activité
                             </th>
 
                             <th
                                 class="px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Type
                             </th>
 
                             <th
                                 class="px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Planning
                             </th>
 
                             <th
                                 class="px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Entraîneur
                             </th>
 
                             <th
                                 class="px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Administrateur
                             </th>
 
                             <th
                                 class="w-30 px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3 max-md:text-xs">
+                                max-lg:px-4 max-lg:py-3 max-md:text-xs">
                                 Actions
                             </th>
 
@@ -376,12 +375,12 @@
 
                                         </div>
 
-                                    @empty
+                                        @empty
 
                                         <span class="text-[#64748B]">
                                             Aucun planning
                                         </span>
-                                    @endforelse
+                                        @endforelse
 
                                 </td>
 
@@ -392,11 +391,11 @@
 
                                     @if ($activite->entraineur)
                                         {{ $activite->entraineur->personne->Prenom }}
-                                    @else
+                                        @else
                                         <span class="text-[#64748B]">
                                             Aucun entraîneur
                                         </span>
-                                    @endif
+                                        @endif
 
                                 </td>
 
@@ -407,11 +406,11 @@
 
                                     @if ($activite->admin)
                                         {{ $activite->admin->personne->Prenom }}
-                                    @else
+                                        @else
                                         <span class="text-[#64748B]">
                                             Aucun admin
                                         </span>
-                                    @endif
+                                        @endif
 
                                 </td>
 
@@ -452,14 +451,14 @@
                                 </td>
 
                             </tr>
-                        @empty
+                            @empty
                             <tr>
                                 <td colspan="6" class="px-6 py-12 text-center text-sm text-[#71717A]">
                                     Aucun activite trouvé.
                                 </td>
                             </tr>
 
-                        @endforelse
+                            @endforelse
 
                     </tbody>
 
@@ -474,14 +473,14 @@
             <!-- Modal -->
             <div id="activiteModal"
                 class="hidden fixed inset-0 z-50 w-full h-full items-center justify-center
-           bg-slate-950/60 backdrop-blur-md px-4">
+                bg-slate-950/60 backdrop-blur-md px-4">
 
                 <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
 
                     {{-- Header --}}
                     <div
                         class="flex items-center justify-between border-b border-gray-200
-                    bg-linear-to-r from-indigo-600 to-indigo-500 px-6 py-5">
+                        bg-linear-to-r from-indigo-600 to-indigo-500 px-6 py-5">
 
                         <div>
                             <h2 id="activiteTitle" class="text-xl font-bold text-white">
@@ -495,7 +494,7 @@
 
                         <button type="button" id="closeActiviteModal"
                             class="flex h-9 w-9 items-center justify-center rounded-full
-                       text-xl text-white cursor-pointer hover:bg-white/10">
+                            text-xl text-white cursor-pointer hover:bg-white/10">
                             &times;
                         </button>
 
@@ -521,11 +520,11 @@
 
                                 <input type="text" id="editLibelle" name="nom" required
                                     class="w-full rounded-xl border border-slate-300
-                               bg-slate-50 px-4 py-3 text-slate-800
-                               outline-none transition
-                               placeholder:text-slate-400
-                               focus:border-indigo-500 focus:bg-white
-                               focus:ring-2 focus:ring-indigo-500/20">
+                                    bg-slate-50 px-4 py-3 text-slate-800
+                                    outline-none transition
+                                    placeholder:text-slate-400
+                                    focus:border-indigo-500 focus:bg-white
+                                    focus:ring-2 focus:ring-indigo-500/20">
 
                             </div>
 
@@ -539,13 +538,13 @@
 
                                 <select id="editType" name="type" required
                                     class="mt-2 block w-full rounded-lg border
-                               bg-[#F8FAFC] px-3 py-2.5
-                               text-sm text-[#1B1E21]
-                               focus:outline-none focus:ring-2
-                               transition-all duration-200
-                               border-[#3A3F45]
-                               focus:border-indigo-500
-                               focus:ring-indigo-500/30">
+                                    bg-[#F8FAFC] px-3 py-2.5
+                                    text-sm text-[#1B1E21]
+                                    focus:outline-none focus:ring-2
+                                    transition-all duration-200
+                                    border-[#3A3F45]
+                                    focus:border-indigo-500
+                                    focus:ring-indigo-500/30">
 
                                     <option value="">
                                         -- Sélectionner un type --
@@ -556,7 +555,7 @@
                                             {{ old('type') == $type->id ? 'selected' : '' }}>
                                             {{ $type->Libelle }}
                                         </option>
-                                    @endforeach
+                                        @endforeach
 
                                 </select>
 
@@ -572,13 +571,13 @@
 
                                 <select id="editEntraineur" name="entraineur" required
                                     class="mt-2 block w-full rounded-lg border
-                               bg-[#F8FAFC] px-3 py-2.5
-                               text-sm text-[#1B1E21]
-                               focus:outline-none focus:ring-2
-                               transition-all duration-200
-                               border-[#3A3F45]
-                               focus:border-indigo-500
-                               focus:ring-indigo-500/30">
+                                    bg-[#F8FAFC] px-3 py-2.5
+                                    text-sm text-[#1B1E21]
+                                    focus:outline-none focus:ring-2
+                                    transition-all duration-200
+                                    border-[#3A3F45]
+                                    focus:border-indigo-500
+                                    focus:ring-indigo-500/30">
 
                                     <option value="">
                                         -- Sélectionner un entraîneur --
@@ -588,7 +587,7 @@
                                         <option value="{{ $entraineur->id }}">
                                             {{ $entraineur->personne->Prenom }}
                                         </option>
-                                    @endforeach
+                                        @endforeach
 
                                 </select>
 
@@ -604,13 +603,13 @@
 
                                 <select name="planning[]" id="editPlanning" multiple required
                                     class="mt-2 block w-full rounded-lg border
-                               bg-[#F8FAFC] px-3 py-2.5
-                               text-sm text-[#1B1E21]
-                               focus:outline-none focus:ring-2
-                               transition-all duration-200
-                               border-[#3A3F45]
-                               focus:border-indigo-500
-                               focus:ring-indigo-500/30">
+                                    bg-[#F8FAFC] px-3 py-2.5
+                                    text-sm text-[#1B1E21]
+                                    focus:outline-none focus:ring-2
+                                    transition-all duration-200
+                                    border-[#3A3F45]
+                                    focus:border-indigo-500
+                                    focus:ring-indigo-500/30">
 
                                     @foreach ($plannings as $planning)
                                         <option value="{{ $planning->id }}">
@@ -622,7 +621,7 @@
                                             {{ \Carbon\Carbon::parse($planning->heure_fin)->format('H:i') }}
 
                                         </option>
-                                    @endforeach
+                                        @endforeach
 
                                 </select>
 
@@ -646,7 +645,7 @@
 
                             <button type="submit"
                                 class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm
-                                 transition hover:bg-indigo-700 focus:outline-none focus:ring-2  focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer">
+                                transition hover:bg-indigo-700 focus:outline-none focus:ring-2  focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer">
                                 Enregistrer
                             </button>
 

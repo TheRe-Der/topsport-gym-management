@@ -27,7 +27,7 @@ class AdminTypeAbonnementController extends Controller
             'admin.adminTypeAbonnement',
             [
                 'pageTitle' => 'Admin | Type abonnements',
-                'typeAbonnements' => $typeAbonnements
+                'typeAbonnements' => $typeAbonnements,
             ]
         );
     }
@@ -35,10 +35,10 @@ class AdminTypeAbonnementController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    /* public function create() */
+    /* { */
+    /*     // */
+    /* } */
 
     /**
      * Store a newly created resource in storage.
@@ -46,7 +46,7 @@ class AdminTypeAbonnementController extends Controller
     public function store(typeAbonnementRequest $request)
     {
         Type_Abonnement::create([
-            'Libelle' => $request->libelle
+            'Libelle' => $request->libelle,
         ]);
 
         return redirect('/admin/typeAbonnements')->with('success', 'type abonnement créé avec succès.');
@@ -55,10 +55,10 @@ class AdminTypeAbonnementController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
-    }
+    /* public function show(string $id) */
+    /* { */
+    /*     // */
+    /* } */
 
     /**
      * Show the form for editing the specified resource.
@@ -79,7 +79,7 @@ class AdminTypeAbonnementController extends Controller
 
 
         $typeAbonnement->update([
-            'Libelle' => $request->libelle
+            'Libelle' => $request->libelle,
         ]);
 
         return redirect('admin/typeAbonnements')->with('success', 'type abonnement modifié avec succès.');

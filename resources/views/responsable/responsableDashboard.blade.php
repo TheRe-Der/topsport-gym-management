@@ -27,9 +27,9 @@
                             <tbody class="divide-y divide-[#34383D] text-sm text-[#D4D4D8]">
                                 @forelse ($almostFinished as $subscription)
                                     <tr><td class="whitespace-nowrap px-5 py-3">{{ $subscription['nom'] }} {{ $subscription['prenom'] }}</td><td class="px-5 py-3">{{ $subscription['activities'] }}</td><td class="px-5 py-3">{{ $subscription['type'] }}</td><td class="whitespace-nowrap px-5 py-3">{{ $subscription['dateFin'] }}</td><td class="px-5 py-3 font-semibold text-amber-300">{{ $subscription['daysRemaining'] }}</td></tr>
-                                @empty
+                                    @empty
                                     <tr><td colspan="5" class="px-5 py-8 text-center text-[#71717A]">Aucun abonnement proche de la fin.</td></tr>
-                                @endforelse
+                                    @endforelse
                             </tbody>
                         </table>
                     </div>
@@ -48,9 +48,9 @@
                             <tbody class="divide-y divide-[#34383D] text-sm text-[#D4D4D8]">
                                 @forelse ($expired as $subscription)
                                     <tr><td class="whitespace-nowrap px-5 py-3">{{ $subscription['nom'] }} {{ $subscription['prenom'] }}</td><td class="px-5 py-3">{{ $subscription['activities'] }}</td><td class="px-5 py-3">{{ $subscription['type'] }}</td><td class="whitespace-nowrap px-5 py-3">{{ $subscription['dateFin'] }}</td><td class="px-5 py-3 font-semibold text-red-300">Expire</td></tr>
-                                @empty
+                                    @empty
                                     <tr><td colspan="5" class="px-5 py-8 text-center text-[#71717A]">Aucun abonnement expire.</td></tr>
-                                @endforelse
+                                    @endforelse
                             </tbody>
                         </table>
                     </div>
@@ -66,8 +66,8 @@
                 'values' => $adherentsByActivity->values()->all(),
             ],
         ];
-    @endphp
+        @endphp
     <script id="admin-dashboard-chart-data" type="application/json">
-        @json($chartData)
+    @json($chartData)
     </script>
 </x-responsable.responsable-dashboard-layout>

@@ -12,7 +12,7 @@ class Activite extends Model
         "id_admin",
         "entraineur_id",
         'type_activite_id',
-        "Libelle"
+        "Libelle",
     ];
 
     protected $guarded = [

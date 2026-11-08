@@ -17,13 +17,13 @@ class ResponsableDashboardController extends Controller
         $responsableId = Auth::user()->responsable->id;
 
         $adherentsByActivity = Activite::query()
-            ->whereHas('adherent', fn ($query) => $query->where('responsable_id', $responsableId))
+            ->whereHas('adherent', fn($query) => $query->where('responsable_id', $responsableId))
             ->withCount([
-                'adherent' => fn ($query) => $query->where('responsable_id', $responsableId),
+                'adherent' => fn($query) => $query->where('responsable_id', $responsableId),
             ])
             ->orderBy('Libelle')
             ->get()
-            ->mapWithKeys(fn ($activity) => [$activity->Libelle => $activity->adherent_count]);
+            ->mapWithKeys(fn($activity) => [$activity->Libelle => $activity->adherent_count]);
 
         $almostFinished = Abonnement::with([
             'adherent.personne',
@@ -35,7 +35,7 @@ class ResponsableDashboardController extends Controller
             ->whereBetween('DateFin', [$today, $almostFinishedLimit])
             ->orderBy('DateFin')
             ->get()
-            ->map(fn ($subscription) => $this->subscriptionSummary($subscription, $today));
+            ->map(fn($subscription) => $this->subscriptionSummary($subscription, $today));
 
         $expired = Abonnement::with([
             'adherent.personne',
@@ -46,7 +46,7 @@ class ResponsableDashboardController extends Controller
             ->whereDate('DateFin', '<', $today)
             ->orderByDesc('DateFin')
             ->get()
-            ->map(fn ($subscription) => $this->subscriptionSummary($subscription, $today));
+            ->map(fn($subscription) => $this->subscriptionSummary($subscription, $today));
 
         return view('responsable.responsableDashboard', [
             'pageTitle' => 'Responsable | Dashboard',

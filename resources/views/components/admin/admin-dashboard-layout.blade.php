@@ -17,17 +17,15 @@
         {{-- Sidebar --}}
         <aside class="w-60 shrink-0 fixed left-0 top-0 z-50
                min-h-screen h-full
-               flex flex-col items-center 
+               flex flex-col items-center
                gap-3
                border border-[#212427]
                rounded-md
                bg-[#212427]
-               
                max-xl:w-52
                max-lg:w-20
                max-md:w-16
                max-sm:w-14">
-
 
             {{-- Navigation --}}
             <div class="flex flex-col gap-4 h-full w-full

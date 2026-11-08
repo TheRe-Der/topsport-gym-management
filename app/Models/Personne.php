@@ -12,11 +12,11 @@ class Personne extends Model
         "Nom",
         "Prenom",
         "Tele",
-        "DateNaissance"
+        "DateNaissance",
     ];
 
     protected $guarded = [
-        'id'
+        'id',
     ];
 
     public function admin()

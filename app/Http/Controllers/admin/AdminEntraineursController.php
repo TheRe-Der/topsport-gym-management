@@ -21,7 +21,7 @@ class AdminEntraineursController extends Controller
 
         $entraineurs = Entraineur::with([
             'personne',
-            'admin.personne'
+            'admin.personne',
         ])
             ->when($search, function ($query, $search) {
                 $query->whereHas('personne', function ($q) use ($search) {
@@ -37,17 +37,17 @@ class AdminEntraineursController extends Controller
 
         return view('admin.adminEntraineurs', [
             'entraineurs' => $entraineurs,
-            'pageTitle' => 'Admin | Entraineurs'
+            'pageTitle' => 'Admin | Entraineurs',
         ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //TODO: Show the Entraineur formulaire (GET)
-    }
+    /* public function create() */
+    /* { */
+    /*     //TODO: Show the Entraineur formulaire (GET) */
+    /* } */
 
     /**
      * Store a newly created resource in storage.
@@ -67,7 +67,7 @@ class AdminEntraineursController extends Controller
             Entraineur::create([
                 'id' => $personne->id,
                 'admin_id' => $admin->id,
-                'Specialite' => $request->specialite
+                'Specialite' => $request->specialite,
             ]);
 
         });
@@ -78,10 +78,10 @@ class AdminEntraineursController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //TODO: Display all the Entraieurs (GET)
-    }
+    /* public function show(string $id) */
+    /* { */
+    /*     //TODO: Display all the Entraieurs (GET) */
+    /* } */
 
     /**
      * Show the form for editing the specified resource.
@@ -111,7 +111,7 @@ class AdminEntraineursController extends Controller
         ]);
 
         $entraineur->update([
-            'Specialite' => $request->specialite
+            'Specialite' => $request->specialite,
         ]);
 
 
@@ -127,12 +127,8 @@ class AdminEntraineursController extends Controller
     {
         $entraineur = Entraineur::findOrFail($id);
         $personne = Personne::findOrFail($entraineur->id);
-
-
         $personne->delete();
         $entraineur->delete();
-
-
         return redirect('admin/entraineurs')->with('success', 'Entraineur suprimer avec succès.');
     }
 }

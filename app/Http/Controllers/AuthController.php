@@ -46,7 +46,7 @@ class AuthController extends Controller
 
             Admin::create([
                 'id' => $personne->id,
-                'user_id' => $user->id
+                'user_id' => $user->id,
             ]);
 
             Auth::login($user);

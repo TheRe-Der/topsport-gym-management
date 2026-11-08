@@ -53,7 +53,22 @@ if (dataElement) {
         });
     };
 
-    createBarChart("revenue-by-month-chart", chartData.revenueByMonth, "#3B82F6", "DH");
-    createBarChart("revenue-by-activity-chart", chartData.revenueByActivity, "#10B981", "DH");
-    createBarChart("adherents-by-activity-chart", chartData.adherentsByActivity, "#F59E0B", "adherents");
+    createBarChart(
+        "revenue-by-month-chart",
+        chartData.revenueByMonth,
+        "#3B82F6",
+        "DH",
+    );
+    createBarChart(
+        "revenue-by-activity-chart",
+        chartData.revenueByActivity,
+        "#10B981",
+        "DH",
+    );
+    createBarChart(
+        "adherents-by-activity-chart",
+        chartData.adherentsByActivity,
+        "#F59E0B",
+        "adherents",
+    );
 }

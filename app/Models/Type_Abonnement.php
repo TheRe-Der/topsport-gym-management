@@ -6,16 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Type_Abonnement extends Model
 {
-
     protected $table = "type_abonnement";
 
 
     protected $fillable = [
-        "Libelle"
+        "Libelle",
     ];
 
     protected $guarder = [
-        "id"
+        "id",
     ];
 
     public function abonnement()
