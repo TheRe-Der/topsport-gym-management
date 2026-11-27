@@ -145,8 +145,8 @@
 
                             @foreach ($entraineurs as $entraineur)
                                 <option value="{{ $entraineur->personne->id }}"
-                                    {{ old('entraineur') == $entraineur->personne->Nom ? 'selected' : '' }}>
-                                    {{ $entraineur->personne->Nom }}
+                                    {{ old('entraineur') == $entraineur->personne->Prenom ? 'selected' : '' }}>
+                                    {{ $entraineur->personne->Prenom }}
                                 </option>
                                 @endforeach
                         </select>

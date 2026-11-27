@@ -18,14 +18,14 @@ class AdminPlanningsController extends Controller
         $palnnings = Planning::when($search, function ($query, $search) {
             $query->where('jour_semain', 'like', '%' . $search . '%');
 
-        })->paginate(5)
+        })->paginate(6)
             ->withQueryString();
 
         return view(
             "admin.adminPlannings",
             [
                 'pageTitle' => 'Admin | Plannings ',
-                'plannings' => $palnnings
+                'plannings' => $palnnings,
             ]
         );
     }
@@ -46,7 +46,7 @@ class AdminPlanningsController extends Controller
         Planning::create([
             'heure_debut' => $request->heure_debut,
             'heure_fin' => $request->heure_fin,
-            'jour_semain' => $request->jour
+            'jour_semain' => $request->jour,
         ]);
 
         return redirect('/admin/plannings')->with('success', 'Planning créé avec succès.');
@@ -80,7 +80,7 @@ class AdminPlanningsController extends Controller
         $planning->update([
             'heure_debut' => $request->planningHeureDebut,
             'heure_fin' => $request->planningHeureFin,
-            'jour_semain' => $request->planningJour
+            'jour_semain' => $request->planningJour,
         ]);
 
 

@@ -41,11 +41,9 @@
                 @if ($errors->any())
                     @foreach ($errors->all() as $error)
                         <h1 class="text-red-400 text-sm">{{ $error }}</h1>
-                    @endforeach
-                @endif
+                        @endforeach
+                    @endif
             </form>
         </div>
     </div>
-
-
 </x-simple-layout>

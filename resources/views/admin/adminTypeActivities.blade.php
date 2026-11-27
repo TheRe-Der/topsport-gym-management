@@ -1,24 +1,24 @@
 <x-admin.admin-dashboard-layout :title="$pageTitle">
     <div class="w-full max-w-6xl mx-auto
-                px-6 py-6
-                max-2xl:px-5
-                max-xl:px-5
-                max-lg:px-4
-                max-md:px-3
-                max-sm:px-2">
+        px-6 py-6
+        max-2xl:px-5
+        max-xl:px-5
+        max-lg:px-4
+        max-md:px-3
+        max-sm:px-2">
 
         {{-- Header --}}
         <div class="mb-6 max-lg:mb-5 max-md:mb-4">
 
             <h2 class="text-2xl font-semibold text-[#F8FAFC]
-                       max-lg:text-xl
-                       max-md:text-lg
-                       max-sm:text-base">
+                max-lg:text-xl
+                max-md:text-lg
+                max-sm:text-base">
                 Gestion des Type activité
             </h2>
 
             <p class="mt-1 text-sm text-[#A1A1AA]
-                      max-md:text-xs">
+                max-md:text-xs">
                 Ajoutez et gérez les Type activités de votre salle de sport.
             </p>
 
@@ -27,29 +27,29 @@
 
         {{-- Add Responsable --}}
         <div class="w-full
-                    rounded-2xl
-                    border border-[#34383D]
-                    bg-[#212427]
-                    p-6
-                    shadow-xl
+            rounded-2xl
+            border border-[#34383D]
+            bg-[#212427]
+            p-6
+            shadow-xl
 
-                    max-xl:p-5
-                    max-lg:p-5
-                    max-md:p-4
-                    max-sm:p-3">
+            max-xl:p-5
+            max-lg:p-5
+            max-md:p-4
+            max-sm:p-3">
 
             <div class="mb-6
-                        max-lg:mb-5
-                        max-md:mb-4">
+                max-lg:mb-5
+                max-md:mb-4">
 
                 <h3 class="text-lg font-semibold text-[#F8FAFC]
-                           max-md:text-base
-                           max-sm:text-sm">
+                    max-md:text-base
+                    max-sm:text-sm">
                     Ajouter un Type activité
                 </h3>
 
                 <p class="mt-1 text-sm text-[#71717A]
-                          max-md:text-xs">
+                    max-md:text-xs">
                     Renseignez les informations du nouveau Type activité.
                 </p>
 
@@ -71,7 +71,7 @@
                         </button>
                     </div>
                 </div>
-            @endif
+                @endif
 
             <form action="/admin/typeActivities" method="POST">
                 @csrf
@@ -93,13 +93,13 @@
                                 value="{{ old('libelle') }}"
                                 class="mt-2 block w-full rounded-lg border bg-[#1B1E21] px-3 py-2.5 text-sm text-[#F8FAFC] focus:outline-none focus:ring-2 transition-all duration-200  max-md:px-2.5  max-md:py-2 max-md:text-xs
 
-                                       {{ $errors->has('libelle') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
+                                    {{ $errors->has('libelle') ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-[#3A3F45] focus:border-indigo-500 focus:ring-indigo-500/30' }}">
 
                             @if ($errors->has('libelle'))
                                 <p class="mt-1.5 text-xs text-red-400  max-md:text-[11px]">
                                     {{ $errors->first('libelle') }}
                                 </p>
-                            @endif
+                                @endif
 
                         </div>
 
@@ -107,28 +107,28 @@
                 </div>
 
                 <div class="mt-8 flex justify-end
-                            max-md:mt-6
-                            max-sm:mt-5
-                            max-sm:w-full">
+                    max-md:mt-6
+                    max-sm:mt-5
+                    max-sm:w-full">
 
                     <button type="submit" class="inline-flex items-center justify-center
-                               rounded-lg
-                               bg-indigo-500
-                               px-6 py-2.5
-                               text-sm font-semibold text-white
-                               transition-all duration-200
-                               hover:bg-indigo-400
-                               hover:shadow-lg hover:shadow-indigo-500/10
-                               focus:outline-none
-                               focus:ring-2 focus:ring-indigo-500
-                               focus:ring-offset-2
-                               focus:ring-offset-[#212427]
-                               active:scale-[0.98]
-                               cursor-pointer
-                               max-md:px-5
-                               max-md:py-2.5
-                               max-md:text-xs
-                               max-sm:w-full">
+                        rounded-lg
+                        bg-indigo-500
+                        px-6 py-2.5
+                        text-sm font-semibold text-white
+                        transition-all duration-200
+                        hover:bg-indigo-400
+                        hover:shadow-lg hover:shadow-indigo-500/10
+                        focus:outline-none
+                        focus:ring-2 focus:ring-indigo-500
+                        focus:ring-offset-2
+                        focus:ring-offset-[#212427]
+                        active:scale-[0.98]
+                        cursor-pointer
+                        max-md:px-5
+                        max-md:py-2.5
+                        max-md:text-xs
+                        max-sm:w-full">
 
                         Ajouter la type d'activité
 
@@ -142,13 +142,13 @@
             <div>
 
                 <h3 class="text-lg font-semibold text-[#F8FAFC]
-                           max-md:text-base
-                           max-sm:text-sm">
+                    max-md:text-base
+                    max-sm:text-sm">
                     Liste des types activites
                 </h3>
 
                 <p class="mt-1 text-sm text-[#71717A]
-                          max-md:text-xs">
+                    max-md:text-xs">
                     Les types activites enregistrés apparaîtront ici.
                 </p>
             </div>
@@ -187,12 +187,11 @@
                         class="inline-flex items-center justify-center  h-11 px-4   text-sm font-medium   text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-neutral-700 border border-slate-300 dark:border-neutral-600 rounded-lg   hover:bg-slate-200 dark:hover:bg-neutral-600 transition-colors duration-200 shrink-0 max-sm:w-full max-sm:h-10">
                         Cancel
                     </a>
-                @endif
+                    @endif
 
             </div>
 
         </div>
-
 
 
         <div
@@ -205,14 +204,14 @@
                 <thead class="border-b border-[#34383D] bg-[#212427]">
                     <tr>
                         <th class="w-[70%] px-6 py-4 text-sm font-semibold text-[#F8FAFC] whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3
-                           max-md:text-xs">
+                            max-lg:px-4 max-lg:py-3
+                            max-md:text-xs">
                             Nom
                         </th>
 
                         <th class="w-[30%] px-6 py-4 text-sm font-semibold text-[#F8FAFC] text-center whitespace-nowrap
-                           max-lg:px-4 max-lg:py-3
-                           max-md:text-xs">
+                            max-lg:px-4 max-lg:py-3
+                            max-md:text-xs">
                             Actions
                         </th>
                     </tr>
@@ -261,7 +260,7 @@
                             </td>
                         </tr>
 
-                    @empty
+                        @empty
 
                         <tr>
                             <td colspan="2" class="px-6 py-12 text-center text-sm text-[#71717A]">
@@ -269,7 +268,7 @@
                             </td>
                         </tr>
 
-                    @endforelse
+                        @endforelse
 
                 </tbody>
 
@@ -319,10 +318,10 @@
                                 </label>
 
                                 <input type="text" id="typLibelle" name="libelle" class="w-full rounded-xl border border-slate-300 bg-slate-50
-                               px-4 py-3 text-slate-800 outline-none transition
-                               placeholder:text-slate-400
-                               focus:border-indigo-500 focus:bg-white
-                               focus:ring-2 focus:ring-indigo-500/20">
+                                    px-4 py-3 text-slate-800 outline-none transition
+                                    placeholder:text-slate-400
+                                    focus:border-indigo-500 focus:bg-white
+                                    focus:ring-2 focus:ring-indigo-500/20">
                             </div>
 
                         </div>
@@ -339,7 +338,7 @@
 
                             <button type="submit"
                                 class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm
-                                 transition hover:bg-indigo-700 focus:outline-none focus:ring-2  focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer">
+                                transition hover:bg-indigo-700 focus:outline-none focus:ring-2  focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer">
                                 Enregistrer
                             </button>
 
@@ -356,5 +355,4 @@
     <div class="mt-4 flex justify-center">
         {{ $typeActivities->links() }}
     </div>
-
 </x-admin.admin-dashboard-layout>

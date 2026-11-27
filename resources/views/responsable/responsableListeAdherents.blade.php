@@ -46,7 +46,7 @@
                             class="inline-flex items-center justify-center  h-11 px-4   text-sm font-medium   text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-neutral-700 border border-slate-300 dark:border-neutral-600 rounded-lg   hover:bg-slate-200 dark:hover:bg-neutral-600 transition-colors duration-200 shrink-0 max-sm:w-full max-sm:h-10">
                             Cancel
                         </a>
-                    @endif
+                        @endif
                 </div>
             </div>
 
@@ -59,7 +59,7 @@
                         &times;
                     </button>
                 </div>
-            @endif
+                @endif
 
             <div
                 class="w-full overflow-x-auto rounded-2xl border border-[#34383D] bg-[#1B1E21]/50 shadow-xl max-md:rounded-xl">
@@ -108,44 +108,44 @@
 
                     <tbody class="divide-y divide-[#34383D]">
                         @forelse ($adherents as $adherent)
-                        @php($abonnement = $adherent->abonnement->first())
-                        <tr class="cursor-pointer transition-colors hover:bg-[#212427]" data-adherent-row>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->personne->Nom }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->personne->Prenom }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->personne->Tele }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->personne->DateNaissance }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->Assurance }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->responsable?->personne?->Prenom }} 
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $abonnement?->type_abonnement?->Libelle ?? '-' }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $abonnement?->DateDebut ?? '-' }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $abonnement?->DateFin ?? '-' }}
-                            </td>
-                            <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $abonnement?->Prix ?? '-' }}
-                            </td>
-                            <td class="px-5 py-4 text-sm text-[#F8FAFC]">
-                                {{ $adherent->activite->pluck('Libelle')->join(', ') ?: '-' }}
-                            </td>
+                            @php($abonnement = $adherent->abonnement->first())
+                            <tr class="cursor-pointer transition-colors hover:bg-[#212427]" data-adherent-row>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->personne->Nom }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->personne->Prenom }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->personne->Tele }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->personne->DateNaissance }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->Assurance }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->responsable?->personne?->Prenom }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $abonnement?->type_abonnement?->Libelle ?? '-' }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $abonnement?->DateDebut ?? '-' }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $abonnement?->DateFin ?? '-' }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $abonnement?->Prix ?? '-' }}
+                                </td>
+                                <td class="px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->activite->pluck('Libelle')->join(', ') ?: '-' }}
+                                </td>
 
-                            {{-- Actions --}}
-                            <td class="whitespace-nowrap px-6 py-4 max-lg:px-4 max-lg:py-3">
+                                {{-- Actions --}}
+                                <td class="whitespace-nowrap px-6 py-4 max-lg:px-4 max-lg:py-3">
 
                                 <div class="flex items-center justify-center gap-1">
 
@@ -184,14 +184,14 @@
                                     </form>
                                 </div>
                             </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="13" class="px-5 py-10 text-center text-sm text-[#A1A1AA]">
-                                Aucun adherent trouve.
-                            </td>
-                        </tr>
-                        @endforelse
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="13" class="px-5 py-10 text-center text-sm text-[#A1A1AA]">
+                                    Aucun adherent trouve.
+                                </td>
+                            </tr>
+                            @endforelse
                     </tbody>
                 </table>
             </div>
@@ -306,7 +306,7 @@
                                     class="mt-2 block w-full rounded-lg border border-[#3A3F45] bg-[#1B1E21] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                                     @foreach ($activites as $activiteOption)
                                         <option value="{{ $activiteOption->id }}">{{ $activiteOption->Libelle }}</option>
-                                    @endforeach
+                                        @endforeach
                                 </select>
                             </div>
                             <div>
@@ -320,7 +320,7 @@
                                     class="mt-2 block w-full rounded-lg border border-[#3A3F45] bg-[#1B1E21] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                                     @foreach ($typeAbonnements as $typeOption)
                                         <option value="{{ $typeOption->id }}">{{ $typeOption->Libelle }}</option>
-                                    @endforeach
+                                        @endforeach
                                 </select>
                             </div>
                             <div>

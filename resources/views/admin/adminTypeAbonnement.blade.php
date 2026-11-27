@@ -45,7 +45,7 @@
                 <h3 class="text-lg font-semibold text-[#F8FAFC]
                            max-md:text-base
                            max-sm:text-sm">
-                    Ajouter un Type activité
+                    Ajouter un Type abonnement
                 </h3>
 
                 <p class="mt-1 text-sm text-[#71717A]

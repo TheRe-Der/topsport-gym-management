@@ -19,7 +19,7 @@
                         </div>
                         @if ($errors->has('nom'))
                             <h1 class="text-red-400 text-sm ">{{ $errors->first('nom') }}</h1>
-                        @endif
+                            @endif
                     </div>
 
                     <div>
@@ -31,7 +31,7 @@
                         </div>
                         @if ($errors->has('prenom'))
                             <h1 class="text-red-400 text-sm ">{{ $errors->first('prenom') }}</h1>
-                        @endif
+                            @endif
                     </div>
                 </div>
 
@@ -45,7 +45,7 @@
                         </div>
                         @if ($errors->has('tele'))
                             <h1 class="text-red-400 text-sm ">{{ $errors->first('tele') }}</h1>
-                        @endif
+                            @endif
                     </div>
 
                     <div>
@@ -57,7 +57,7 @@
                         </div>
                         @if ($errors->has('date'))
                             <h1 class="text-red-400 text-sm ">{{ $errors->first('date') }}</h1>
-                        @endif
+                            @endif
                     </div>
                 </div>
 
@@ -70,7 +70,7 @@
                     </div>
                     @if ($errors->has('email'))
                         <h1 class="text-red-400 text-sm ">{{ $errors->first('email') }}</h1>
-                    @endif
+                        @endif
                 </div>
 
                 <div>
@@ -81,7 +81,7 @@
                     </div>
                     @if ($errors->has('password'))
                         <h1 class="text-red-400 text-sm ">{{ $errors->first('password') }}</h1>
-                    @endif
+                        @endif
                 </div>
 
                 <div>
@@ -95,7 +95,7 @@
                     </div>
                     @if ($errors->has('password'))
                         <h1 class="text-red-400 text-sm ">{{ $errors->first('password') }}</h1>
-                    @endif
+                        @endif
                 </div>
 
                 <div>

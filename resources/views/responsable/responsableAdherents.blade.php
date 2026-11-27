@@ -1,6 +1,5 @@
 <x-responsable.responsable-dashboard-layout :title="$pageTitle">
 
-
     <div class="w-full max-w-6xl mx-auto
                 px-6 py-6
                 max-2xl:px-5
