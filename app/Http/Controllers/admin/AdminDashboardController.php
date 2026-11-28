@@ -36,13 +36,13 @@ class AdminDashboardController extends Controller
             ->groupBy('activites.id', 'activites.Libelle')
             ->orderBy('activites.Libelle')
             ->get()
-            ->mapWithKeys(fn ($row) => [$row->Libelle => (float) $row->total]);
+            ->mapWithKeys(fn($row) => [$row->Libelle => (float) $row->total]);
 
         $adherentsByActivity = Activite::query()
             ->withCount('adherent')
             ->orderBy('Libelle')
             ->get()
-            ->mapWithKeys(fn ($activity) => [$activity->Libelle => $activity->adherent_count]);
+            ->mapWithKeys(fn($activity) => [$activity->Libelle => $activity->adherent_count]);
 
         $almostFinished = Abonnement::with([
             'adherent.personne',
@@ -53,7 +53,7 @@ class AdminDashboardController extends Controller
             ->whereBetween('DateFin', [$today, $almostFinishedLimit])
             ->orderBy('DateFin')
             ->get()
-            ->map(fn ($subscription) => $this->subscriptionSummary($subscription, $today));
+            ->map(fn($subscription) => $this->subscriptionSummary($subscription, $today));
 
         $expired = Abonnement::with([
             'adherent.personne',
@@ -63,7 +63,7 @@ class AdminDashboardController extends Controller
             ->whereDate('DateFin', '<', $today)
             ->orderByDesc('DateFin')
             ->get()
-            ->map(fn ($subscription) => $this->subscriptionSummary($subscription, $today));
+            ->map(fn($subscription) => $this->subscriptionSummary($subscription, $today));
 
         return view('admin.adminDashboard', [
             'pageTitle' => 'Admin | Dashboard',
