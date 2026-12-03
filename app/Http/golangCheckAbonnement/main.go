@@ -1,10 +1,12 @@
 package main
 
 import (
+	"fmt"
 	"log"
 
 	"golangCheckAbonnement/database"
 	"golangCheckAbonnement/models"
+	"golangCheckAbonnement/telegram"
 )
 
 func main() {
