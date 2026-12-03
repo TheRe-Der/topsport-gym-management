@@ -40,7 +40,7 @@ type SubscriptionSummary struct {
 	Tele           string
 	Activites      string
 	TypeAbonnement string
-	Abonnement_id  uint64
-	Responsable_id uint64
+	Abonnement_id  int
+	Responsable_id int
 	Prix           int
 }
