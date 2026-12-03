@@ -10,16 +10,18 @@ class Responsable extends Model
 
     public $incrementing = false;
 
-      protected $keyType = 'int';
+    protected $keyType = 'int';
 
     protected $fillable = [
         'id',
         'admin_id',
-        'user_id'
+        'user_id',
+        'telegram_chat_id',
+        'telegram_registration_code',
     ];
 
     protected $guarded = [
-        'id'
+        'id',
     ];
 
 

@@ -16,11 +16,12 @@ func Connect() (*sql.DB, error) {
 	}
 
 	credentials := mysql.Config{
-		User:   os.Getenv("DB_USERNAME"),
-		Passwd: os.Getenv("DB_PASSWORD"),
-		Net:    "tcp",
-		Addr:   os.Getenv("DB_HOST") + ":" + os.Getenv("DB_PORT"),
-		DBName: os.Getenv("DB_DATABASE"),
+		User:      os.Getenv("DB_USERNAME"),
+		Passwd:    os.Getenv("DB_PASSWORD"),
+		Net:       "tcp",
+		Addr:      os.Getenv("DB_HOST") + ":" + os.Getenv("DB_PORT"),
+		DBName:    os.Getenv("DB_DATABASE"),
+		ParseTime: true,
 	}
 
 	db, err := sql.Open("mysql", credentials.FormatDSN())
