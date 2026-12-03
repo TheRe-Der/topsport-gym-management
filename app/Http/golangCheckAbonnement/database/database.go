@@ -2,7 +2,7 @@ package database
 
 import (
 	"database/sql"
-	"fmt"
+	"errors"
 	"os"
 
 	"github.com/go-sql-driver/mysql"
@@ -10,11 +10,10 @@ import (
 )
 
 func Connect() (*sql.DB, error) {
-	err := godotenv.Load()
+	err := godotenv.Load(".env")
 	if err != nil {
-		return nil, err
+		return nil, errors.New("Error loading .env file")
 	}
-	fmt.Println("hello from the connect method in the database")
 
 	credentials := mysql.Config{
 		User:   os.Getenv("DB_USERNAME"),
@@ -29,12 +28,8 @@ func Connect() (*sql.DB, error) {
 		return nil, err
 	}
 
-	defer db.Close()
-
 	if err := db.Ping(); err != nil {
 		return nil, err
 	}
-
-	fmt.Println("we golanging here")
-	return db, err
+	return db, nil
 }

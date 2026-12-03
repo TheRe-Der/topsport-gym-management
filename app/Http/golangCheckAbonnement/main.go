@@ -1,14 +1,9 @@
 package main
 
 import (
-	_ "database/sql"
-	_ "errors"
-	"fmt"
 	"log"
-	_ "time"
 
-	"github.com/TheRe-Der/database"
-	_ "github.com/go-sql-driver/mysql"
+	"golangCheckAbonnement/database"
 )
 
 func main() {
@@ -18,6 +13,4 @@ func main() {
 	}
 
 	defer db.Close()
-
-	fmt.Println("we are golanging brother")
 }
