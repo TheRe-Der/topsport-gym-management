@@ -105,15 +105,15 @@ func Finished(db *sql.DB) ([]SubscriptionSummary, error) {
 
 		err := rows.Scan(
 			&s.Abonnement_id,
-			&s.Activites,
-			&s.DateDebut,
-			&s.DateFin,
 			&s.Nom,
 			&s.Prenom,
-			&s.Responsable_id,
-			&s.Prix,
 			&s.Tele,
+			&s.Activites,
 			&s.TypeAbonnement,
+			&s.DateDebut,
+			&s.DateFin,
+			&s.Prix,
+			&s.Responsable_id,
 		)
 		if err != nil {
 			return nil, err
