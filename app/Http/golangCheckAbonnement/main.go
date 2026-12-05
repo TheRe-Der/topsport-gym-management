@@ -16,28 +16,6 @@ func main() {
 	}
 	defer db.Close()
 
-	updates, err := telegram.GetUpdates(0)
-	if err != nil {
-		log.Println("Telegram error:", err)
-		return
-	}
-
-	for _, update := range updates {
-		chatID := update.Message.Chat.ID
-		registrationCode := update.Message.Text
-
-		if chatID == 0 || len(registrationCode) != 32 {
-			continue
-		}
-
-		err = telegram.SendMessage(
-			chatID,
-			"Your Telegram account has been registered successfully!",
-		)
-		if err != nil {
-			log.Println("Confirmation message error:", err)
-		}
-	}
 	err = SendSubscriptionNotifications(db)
 	if err != nil {
 		log.Fatal(err)
@@ -51,7 +29,6 @@ func SendSubscriptionNotifications(db *sql.DB) error {
 	}
 
 	for _, s := range almostExpired {
-
 		alreadySent, err := models.NotificationAlreadySent(
 			db,
 			s.Abonnement_id,
@@ -68,7 +45,11 @@ func SendSubscriptionNotifications(db *sql.DB) error {
 
 		chatID, err := models.GetTelegramChatID(db, s.Responsable_id)
 		if err != nil {
-			log.Printf("Impossible de trouver le compte Telegram du responsable %d : %v", s.Responsable_id, err)
+			log.Printf(
+				"Impossible de trouver le compte Telegram du responsable %d : %v",
+				s.Responsable_id,
+				err,
+			)
 			continue
 		}
 
@@ -82,10 +63,19 @@ func SendSubscriptionNotifications(db *sql.DB) error {
 		)
 
 		if err := telegram.SendMessage(chatID, message); err != nil {
-			log.Printf("Échec de l'envoi de la notification pour l'abonnement %d : %v", s.Abonnement_id, err)
+			log.Printf(
+				"Échec de l'envoi de la notification pour l'abonnement %d : %v",
+				s.Abonnement_id,
+				err,
+			)
+			continue
 		}
 
-		if err := models.SaveNotification(db, s.Abonnement_id, "almost_expired"); err != nil {
+		if err := models.SaveNotification(
+			db,
+			s.Abonnement_id,
+			"almost_expired",
+		); err != nil {
 			log.Printf("Impossible d'enregistrer la notification : %v", err)
 		}
 	}
@@ -112,7 +102,11 @@ func SendSubscriptionNotifications(db *sql.DB) error {
 
 		chatID, err := models.GetTelegramChatID(db, s.Responsable_id)
 		if err != nil {
-			log.Printf("Impossible de trouver le compte Telegram du responsable %d : %v", s.Responsable_id, err)
+			log.Printf(
+				"Impossible de trouver le compte Telegram du responsable %d : %v",
+				s.Responsable_id,
+				err,
+			)
 			continue
 		}
 
@@ -126,10 +120,19 @@ func SendSubscriptionNotifications(db *sql.DB) error {
 		)
 
 		if err := telegram.SendMessage(chatID, message); err != nil {
-			log.Printf("Échec de l'envoi de la notification pour l'abonnement %d : %v", s.Abonnement_id, err)
+			log.Printf(
+				"Échec de l'envoi de la notification pour l'abonnement %d : %v",
+				s.Abonnement_id,
+				err,
+			)
+			continue
 		}
 
-		if err := models.SaveNotification(db, s.Abonnement_id, "expired"); err != nil {
+		if err := models.SaveNotification(
+			db,
+			s.Abonnement_id,
+			"expired",
+		); err != nil {
 			log.Printf("Impossible d'enregistrer la notification : %v", err)
 		}
 	}
