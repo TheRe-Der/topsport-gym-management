@@ -65,7 +65,7 @@
                 class="w-full overflow-x-auto rounded-2xl border border-[#34383D] bg-[#1B1E21]/50 shadow-xl max-md:rounded-xl">
                 <table class="w-full min-w-600 border-collapse text-left">
                     <thead class="border-b border-[#34383D] bg-[#212427]">
-                        <tr>
+                        <tr class= "text-center">
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
                                 Nom</th>
@@ -74,32 +74,37 @@
                                 Prenom</th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Telephone</th>
-                            <th scope="col"
-                                class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
                                 Date de naissance</th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Assurance</th>
+                                Telephone </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Responsable</th>
+                                Prix abonnement
+                            </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Type abonnement</th>
+                                Assurance
+                            </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Debut abonnement</th>
+                                Debut abonnement
+                            </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
                                 Fin abonnement</th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Prix abonnement</th>
+                                Type abonnement
+                            </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
-                                Activites</th>
-
+                                Responsable
+                            </th>
+                            <th scope="col"
+                                class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
+                                Activite
+                            </th>
                             <th scope="col"
                                 class="whitespace-nowrap px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
                                 Actions</th>
@@ -109,7 +114,7 @@
                     <tbody class="divide-y divide-[#34383D]">
                         @forelse ($adherents as $adherent)
                             @php($abonnement = $adherent->abonnement->first())
-                            <tr class="cursor-pointer transition-colors hover:bg-[#212427]" data-adherent-row>
+                            <tr class="cursor-pointer text-center transition-colors hover:bg-[#212427]" data-adherent-row>
                                 <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
                                     {{ $adherent->personne->Nom }}
                                 </td>
@@ -117,19 +122,16 @@
                                     {{ $adherent->personne->Prenom }}
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                    {{ $adherent->personne->Tele }}
-                                </td>
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
                                     {{ $adherent->personne->DateNaissance }}
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->personne->Tele }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $abonnement?->Prix ?? '-' }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
                                     {{ $adherent->Assurance }}
-                                </td>
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                    {{ $adherent->responsable?->personne?->Prenom }}
-                                </td>
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                    {{ $abonnement?->type_abonnement?->Libelle ?? '-' }}
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
                                     {{ $abonnement?->DateDebut ?? '-' }}
@@ -138,7 +140,10 @@
                                     {{ $abonnement?->DateFin ?? '-' }}
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
-                                    {{ $abonnement?->Prix ?? '-' }}
+                                    {{ $abonnement?->type_abonnement?->Libelle ?? '-' }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-sm text-[#F8FAFC]">
+                                    {{ $adherent->responsable?->personne?->Prenom }}
                                 </td>
                                 <td class="px-5 py-4 text-sm text-[#F8FAFC]">
                                     {{ $adherent->activite->pluck('Libelle')->join(', ') ?: '-' }}

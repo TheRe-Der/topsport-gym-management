@@ -24,8 +24,7 @@
                             <thead class="bg-[#1B1E21] text-xs uppercase tracking-wider text-[#A1A1AA]">
                                 <tr><th class="px-5 py-3">Adherent</th><th class="px-5 py-3">Activite</th><th class="px-5 py-3">Type</th><th class="px-5 py-3">Fin</th><th class="px-5 py-3">Jours</th></tr>
                             </thead>
-                            <tbody class="divide-y divide-[#34383D] text-sm text-[#D4D4D8]">
-                                @forelse ($almostFinished as $subscription)
+                            <tbody class="divide-y divide-[#34383D] text-sm text-[#D4D4D8]"> @forelse ($almostFinished as $subscription)
                                     <tr><td class="whitespace-nowrap px-5 py-3">{{ $subscription['nom'] }} {{ $subscription['prenom'] }}</td><td class="px-5 py-3">{{ $subscription['activities'] }}</td><td class="px-5 py-3">{{ $subscription['type'] }}</td><td class="whitespace-nowrap px-5 py-3">{{ $subscription['dateFin'] }}</td><td class="px-5 py-3 font-semibold text-amber-300">{{ $subscription['daysRemaining'] }}</td></tr>
                                     @empty
                                     <tr><td colspan="5" class="px-5 py-8 text-center text-[#71717A]">Aucun abonnement proche de la fin.</td></tr>
